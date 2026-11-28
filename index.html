@@ -3,16 +3,252 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SevaSetu | Volunteer Management System for NGOs</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<title>SevaSetu - Volunteer Management for NGO</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif}
-body{background:#f1f5f9;color:#1e293b}
-header{background:#fff;border-bottom:1px solid #e2e8f0;padding:13px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20;flex-wrap:wrap;gap:10px}
-.logo{font-size:22px;font-weight:800}.logo span{color:#2563eb}.logo small{display:block;font-size:10px;letter-spacing:1.5px;color:#64748b}
-nav{display:flex;gap:5px;flex-wrap:wrap}nav button{border:0;background:transparent;padding:8px 13px;border-radius:999px;font-weight:600;cursor:pointer;font-size:14px}nav button.active,nav button:hover{background:#eff6ff;color:#2563eb}
-.btn{background:#2563eb;color:#fff;border:0;padding:10px 16px;border-radius:10px;font-weight:700;cursor:pointer;font-size:14px}.btn.green{background:#16a34a}.btn.orange{background:#ea580c}.btn.purple{background:#7c3aed}.btn.red{background:#dc2626}.btn.grey{background:#e2e8f0;color:#334155}.btn.small{padding:6px 10px;font-size:12px}
-.wrap{max-width:1150px;margin:0 auto;padding:20px 14px 60px}
-.hero{background:linear-gradient(135deg,#1e40af,#2563eb 45%,#06b6d4);color:#fff;border-radius:20px;padding:28px;display:flex;gap:18px;justify-content:space-between;flex-wrap:wrap}
-.hero h1{font-size:30px;line-height:1.15}.hero p{opacity:.9;margin:10px 0 16px;max-width:520px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}.card{background:#fff;border-radius:16px;padding:18px;border:1px solid #e2e8f
+* { margin:0; padding:0; box-sizing:border-box; font-family:Arial, sans-serif; }
+body { background:#f1f5f9; color:#1e293b; }
+header { background:#fff; padding:14px 20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; border-bottom:1px solid #ddd; }
+.logo { font-size:22px; font-weight:bold; }
+.logo span { color:#2563eb; }
+nav button { border:0; background:#eef2ff; padding:8px 14px; border-radius:20px; cursor:pointer; font-weight:bold; margin:2px; }
+nav button.active { background:#2563eb; color:#fff; }
+.btn { background:#2563eb; color:#fff; border:0; padding:10px 16px; border-radius:8px; cursor:pointer; font-weight:bold; }
+.btn.green { background:#16a34a; }
+.btn.red { background:#dc2626; }
+.btn.orange { background:#ea580c; }
+.btn.small { padding:6px 10px; font-size:12px; }
+.wrap { max-width:1000px; margin:auto; padding:20px 14px; }
+.card { background:#fff; padding:18px; border-radius:14px; border:1px solid #e2e8f0; margin-bottom:16px; }
+.hero { background:#2563eb; color:#fff; padding:26px; border-radius:16px; }
+.hero h1 { font-size:28px; }
+.hero p { margin:10px 0 16px; opacity:0.9; }
+.stats { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:16px 0; }
+.stat b { font-size:24px; }
+.stat p { color:#64748b; font-size:13px; }
+table { width:100%; border-collapse:collapse; font-size:14px; }
+th { text-align:left; color:#64748b; padding:8px; border-bottom:1px solid #ddd; }
+td { padding:10px 8px; border-bottom:1px solid #eee; }
+.badge { padding:4px 10px; border-radius:20px; font-size:12px; font-weight:bold; }
+.green-bg { background:#dcfce7; color:#166534; }
+.yellow-bg { background:#fef9c3; color:#854d0e; }
+.blue-bg { background:#dbeafe; color:#1e40af; }
+input, select { width:100%; padding:11px; border:1px solid #cbd5e1; border-radius:8px; margin-top:6px; }
+label { font-size:13px; font-weight:bold; margin-top:12px; display:block; }
+.row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.hidden { display:none; }
+.event { border:1px solid #e2e8f0; padding:12px; border-radius:12px; margin-top:10px; display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+.modal { position:fixed; inset:0; background:rgba(0,0,0,0.6); display:flex; align-items:center; justify-content:center; padding:14px; z-index:99; }
+.modal-box { background:#fff; padding:24px; border-radius:16px; width:100%; max-width:400px; text-align:center; }
+@media(max-width:700px){ .stats{grid-template-columns:1fr 1fr;} .row{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="loginBox" class="modal">
+<div class="modal-box">
+<h2>🔐 Admin Login</h2>
+<p style="color:#64748b;margin:8px 0">SevaSetu NGO Portal</p>
+<label style="text-align:left">Username</label>
+<input id="uName" value="admin">
+<label style="text-align:left">Password</label>
+<input id="uPass" type="password" value="admin123">
+<br><br>
+<button class="btn" style="width:100%;padding:13px" onclick="doLogin()">Login</button>
+<br><br>
+<button class="btn green" style="width:100%;padding:13px" onclick="doGuest()">Continue as Guest</button>
+<p style="margin-top:12px;font-size:13px;background:#fffbeb;padding:10px;border-radius:8px">Demo: <b>admin / admin123</b></p>
+<p id="loginErr" style="color:red;font-weight:bold"></p>
+</div>
+</div>
+
+<header>
+<div class="logo">Seva<span>Setu</span></div>
+<nav>
+<button class="active" onclick="showPage('home',this)">Dashboard</button>
+<button onclick="showPage('vol',this)">Volunteers</button>
+<button onclick="showPage('eve',this)">Events</button>
+<button onclick="showPage('assign',this)">Assign</button>
+<button onclick="showPage('reg',this)">Register</button>
+</nav>
+<button class="btn red small" onclick="doLogout()">Logout</button>
+</header>
+
+<div class="wrap">
+
+<!-- DASHBOARD -->
+<div id="home">
+<div class="hero">
+<h1>Volunteer Management System for NGO</h1>
+<p>Manage volunteers, events, skills and assignments in one place.</p>
+<button class="btn green" onclick="showPage('reg',null)">+ Register Volunteer</button>
+</div>
+<div class="stats">
+<div class="card stat"><b id="cTotal">5</b><p>Total Volunteers</p></div>
+<div class="card stat"><b id="cActive">4</b><p>Active Volunteers</p></div>
+<div class="card stat"><b id="cEvent">3</b><p>Total Events</p></div>
+<div class="card stat"><b id="cAssign">3</b><p>Assignments</p></div>
+</div>
+<div class="card"><h3>Welcome to SevaSetu</h3><p style="color:#64748b;margin-top:6px">This project covers all 9 features: Admin Login, Registration, Volunteer List, Add / Edit / Delete, Skills & Availability, Assign to Events, Event Management, Search, Dashboard.</p></div>
+</div>
+
+<!-- VOLUNTEERS -->
+<div id="vol" class="hidden">
+<div class="card">
+<h2>👥 Volunteer List</h2>
+<br>
+<input id="searchBox" placeholder="🔍 Search by name / skill / city..." oninput="showVolunteers()">
+<br><br>
+<select id="filterSkill" onchange="showVolunteers()">
+<option value="">All Skills</option>
+<option>Teaching</option>
+<option>Health Camp</option>
+<option>Fundraising</option>
+<option>Environment</option>
+<option>Tech Support</option>
+</select>
+<br><br>
+<table>
+<tr><th>Name</th><th>Skill</th><th>City</th><th>Action</th></tr>
+<tbody id="volBody"></tbody>
+</table>
+</div>
+</div>
+
+<!-- EVENTS -->
+<div id="eve" class="hidden">
+<div class="card">
+<h2>📅 Event Management</h2>
+<label>Event Name</label>
+<input id="evName" placeholder="Tree Plantation Drive">
+<label>Date</label>
+<input type="date" id="evDate">
+<label>Location</label>
+<input id="evLoc" placeholder="Bengaluru">
+<br><br>
+<button class="btn green" onclick="addEvent()">+ Create Event</button>
+<div id="eventList"></div>
+</div>
+</div>
+
+<!-- ASSIGN -->
+<div id="assign" class="hidden">
+<div class="card">
+<h2>🔗 Assign Volunteers to Events</h2>
+<label>Select Volunteer</label>
+<select id="aVol"></select>
+<label>Select Event</label>
+<select id="aEvent"></select>
+<br><br>
+<button class="btn" style="width:100%;padding:13px" onclick="doAssign()">Assign Volunteer</button>
+<div id="assignList"></div>
+</div>
+</div>
+
+<!-- REGISTER -->
+<div id="reg" class="hidden">
+<div class="card">
+<h2>📝 Volunteer Registration</h2>
+<input type="hidden" id="editId">
+<label>Full Name *</label>
+<input id="vName" placeholder="Enter full name">
+<label>Phone *</label>
+<input id="vPhone" placeholder="98765 43210">
+<label>City</label>
+<input id="vCity" placeholder="Bengaluru">
+<label>Skill</label>
+<select id="vSkill">
+<option>Teaching</option>
+<option>Health Camp</option>
+<option>Fundraising</option>
+<option>Environment</option>
+<option>Tech Support</option>
+</select>
+<label>Availability</label>
+<select id="vAvail">
+<option>Weekends</option>
+<option>Weekdays</option>
+<option>Full Time</option>
+<option>Part Time</option>
+</select>
+<br><br>
+<button class="btn" id="saveBtn" style="width:100%;padding:14px" onclick="saveVol()">Submit Registration</button>
+<p id="msg" style="color:green;font-weight:bold;text-align:center;margin-top:10px"></p>
+</div>
+</div>
+
+</div>
+
+<script>
+var volunteers = [
+{id:1, name:"Harshitha Gowda", phone:"9876543210", city:"Bengaluru", skill:"Teaching", avail:"Weekends"},
+{id:2, name:"Priya S", phone:"9876543211", city:"Mysuru", skill:"Health Camp", avail:"Weekdays"},
+{id:3, name:"Rahul M", phone:"9876543212", city:"Mandya", skill:"Fundraising", avail:"Part Time"},
+{id:4, name:"Ananya K", phone:"9876543213", city:"Bengaluru", skill:"Environment", avail:"Weekends"},
+{id:5, name:"Arjun P", phone:"9876543214", city:"Haradanahalli", skill:"Tech Support", avail:"Full Time"}
+];
+var events = [
+{id:1, name:"Tree Plantation Drive", date:"2026-12-05", loc:"Cubbon Park, Bengaluru"},
+{id:2, name:"Free Tuition Camp", date:"2026-12-06", loc:"Haradanahalli"},
+{id:3, name:"Health Checkup Camp", date:"2026-12-12", loc:"Mandya"}
+];
+var assigns = [
+{vol:"Harshitha Gowda", eve:"Free Tuition Camp"},
+{vol:"Priya S", eve:"Health Checkup Camp"},
+{vol:"Ananya K", eve:"Tree Plantation Drive"}
+];
+var nextId = 6;
+var nextEventId = 4;
+
+function showPage(id, btn){
+var pages = ["home","vol","eve","assign","reg"];
+for(var i=0;i<pages.length;i++){ document.getElementById(pages[i]).classList.add("hidden"); }
+document.getElementById(id).classList.remove("hidden");
+if(btn){
+var all = document.querySelectorAll("nav button");
+for(var j=0;j<all.length;j++){ all[j].classList.remove("active"); }
+btn.classList.add("active");
+}
+}
+function doLogin(){
+var u = document.getElementById("uName").value;
+var p = document.getElementById("uPass").value;
+if(u==="admin" && p==="admin123"){
+document.getElementById("loginBox").style.display="none";
+} else {
+document.getElementById("loginErr").innerText = "Wrong password. Use admin / admin123";
+}
+}
+function doGuest(){ document.getElementById("loginBox").style.display="none"; }
+function doLogout(){ document.getElementById("loginBox").style.display="flex"; }
+
+function showVolunteers(){
+var q = document.getElementById("searchBox").value.toLowerCase();
+var f = document.getElementById("filterSkill").value;
+var html = "";
+for(var i=0;i<volunteers.length;i++){
+var v = volunteers[i];
+if((v.name.toLowerCase().indexOf(q)>-1 || v.skill.toLowerCase().indexOf(q)>-1 || v.city.toLowerCase().indexOf(q)>-1) && (f==="" || v.skill===f)){
+html += "<tr><td><b>"+v.name+"</b><br><small>"+v.avail+" • "+v.phone+"</small></td><td><span class='badge blue-bg'>"+v.skill+"</span></td><td>"+v.city+"</td><td><button class='btn small orange' onclick='editVol("+v.id+")'>Edit</button> <button class='btn small red' onclick='delVol("+v.id+")'>Delete</button></td></tr>";
+}
+}
+if(html===""){ html="<tr><td colspan='4' style='text-align:center'>No volunteers found</td></tr>"; }
+document.getElementById("volBody").innerHTML = html;
+document.getElementById("cTotal").innerText = volunteers.length;
+}
+
+function saveVol(){
+var id = document.getElementById("editId").value;
+var name = document.getElementById("vName").value;
+var phone = document.getElementById("vPhone").value;
+if(name==="" || phone===""){ alert("Please enter Name and Phone"); return; }
+if(id!==""){
+for(var i=0;i<volunteers.length;i++){ if(volunteers[i].id==id){ volunteers[i].name=name; volunteers[i].phone=phone; volunteers[i].city=document.getElementById("vCity").value; volunteers[i].skill=document.getElementById("vSkill").value; volunteers[i].avail=document.getElementById("vAvail").value; } }
+document.getElementById("msg").innerText = "Volunteer Updated!";
+} else {
+volunteers.push({id:nextId, name:name, phone:phone, city:document.getElementById("vCity").value || "Bengaluru", skill:document.getElementById("vSkill").value, avail:document.getElementById("vAvail").value});
+nextId++;
+document.getElementById("msg").innerText = "Thank you "+name+"! Registration Successful!";
+}
+document.getElementById("editId").value="";
+document.getElementById("vName").value=""; document.getElementById("vPhone").value=""; document.getElementById("
