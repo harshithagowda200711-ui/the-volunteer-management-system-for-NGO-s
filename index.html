@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SevaSetu | Volunteer Management System for NGOs</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif}
+body{background:#f1f5f9;color:#1e293b}
+header{background:#fff;border-bottom:1px solid #e2e8f0;padding:14px 28px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+.logo{font-size:22px;font-weight:800;color:#0f172a}.logo span{color:#2563eb}
+.logo small{display:block;font-size:11px;letter-spacing:1.5px;color:#64748b;font-weight:600}
+nav{display:flex;gap:6px}
+nav button{border:0;background:transparent;padding:9px 14px;border-radius:999px;font-weight:600;cursor:pointer}
+nav button.active,nav button:hover{background:#eff6ff;color:#2563eb}
+.btn{background:#2563eb;color:#fff;border:0;padding:11px 18px;border-radius:10px;font-weight:700;cursor:pointer}
+.btn.green{background:#16a34a}.btn.orange{background:#ea580c}.btn.purple{background:#7c3aed}
+.wrap{max-width:1150px;margin:0 auto;padding:24px 18px 60px}
+.hero{background:linear-gradient(135deg,#1e40af,#2563eb 45%,#06b6d4);color:#fff;border-radius:20px;padding:32px;display:flex;gap:20px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.hero h1{font-size:32px;line-height:1.15}.hero p{opacity:.9;margin:12px 0 18px;max-width:520px}
+.hero .pill{background:rgba(255,255,255,.2);padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700}
+.hero-card{background:#fff;color:#1e293b;border-radius:16px;padding:18px;width:300px}
+.hero-card h3{font-size:15px}.hero-card b{font-size:28px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}
+.card{background:#fff;border-radius:16px;padding:18px;border:1px solid #e2e8f0}
+.stat b{font-size:26px}.stat p{color:#64748b;font-size:13px;margin-top:4px}
+.c1{border-top:4px solid #2563eb}.c2{border-top:4px solid #16a34a}.c3{border-top:4px solid #f59e0b}.c4{border-top:4px solid #ec4899}
+.grid{display:grid;grid-template-columns:1.6fr 1fr;gap:16px}
+h2{font-size:18px;margin-bottom:12px}
+table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;color:#64748b;padding:10px 8px;border-bottom:1px solid #e2e8f0}td{padding:11px 8px;border-bottom:1px solid #f1f5f9}
+.badge{padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700}.active{background:#dcfce7;color:#166534}.pending{background:#fef9c3;color:#854d0e}.leave{background:#fee2e2;color:#991b1b}
+input,select,textarea{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:10px;margin-top:6px;outline:none}label{font-size:13px;font-weight:600;margin-top:12px;display:block}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.event{border:1px solid #e2e8f0;border-radius:14px;padding:14px;margin-bottom:12px;display:flex;justify-content:space-between;gap:10px}
+.event b{font-size:15px}.event p{font-size:13px;color:#64748b;margin-top:4px}
+.progress{height:8px;background:#e2e8f0;border-radius:999px;margin-top:10px;overflow:hidden}.progress i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#06b6d4)}
+.hidden{display:none}
+footer{text-align:center;color:#64748b;font-size:13px;padding:20px}
+@media(max-width:800px){.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}header{flex-wrap:wrap}.hero h1{font-size:26px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Seva<span>Setu</span><small>VOLUNTEER MANAGEMENT • NGO</small></div>
+  <nav>
+    <button class="active" onclick="show('dashboard',this)">Dashboard</button>
+    <button onclick="show('volunteers',this)">Volunteers</button>
+    <button onclick="show('events',this)">Events</button>
+    <button onclick="show('register',this)">Register</button>
+  </nav>
+  <button class="btn" onclick="show('register',null)">+ Add Volunteer</button>
+</header>
+
+<div class="wrap">
+  <!-- DASHBOARD -->
+  <div id="dashboard">
+    <div class="hero">
+      <div><span class="pill">● GOVT. RECOGNISED NGO PORTAL</span><h1>Manage Volunteers,<br>Events & Impact in One Place.</h1><p>Official system for NGOs to register volunteers, assign events, track hours and generate certificates.</p><button class="btn green" onclick="show('register',null)">Register Volunteer →</button> <button class="btn" style="background:#fff;color:#1e40af" onclick="show('events',null)">View Events</button></div>
+      <div class="hero-card"><p style="color:#64748b;font-size:13px">THIS MONTH IMPACT</p><b>1,248 Hours</b><p style="color:#16a34a;font-weight:700">▲ 18% vs last month</p><div class="progress"><i style="width:78%"></i></div><p style="font-size:12px;color:#64748b;margin-top:8px">78% of monthly goal completed</p></div>
+    </div>
+    <div class="stats">
+      <div class="card stat c1"><b id="totalV">128</b><p>Total Volunteers</p><span style="color:#16a34a;font-weight:700;font-size:13px">+12 this week</span></div>
+      <div class="card stat c2"><b>24</b><p>Active Events</p><span style="color:#2563eb;font-weight:700;font-size:13px">6 this weekend</span></div>
+      <div class="card stat c3"><b>8,450</b><p>Total Hours Served</p><span style="color:#ea580c;font-weight:700;font-size:13px">Since Jan 2026</span></div>
+      <div class="card stat c4"><b>96%</b><p>Attendance Rate</p><span style="color:#ec4899;font-weight:700;font-size:13px">Excellent</span></div>
+    </div>
+    <div class="grid">
+      <div class="card"><h2>Recent Volunteers</h2><table><tr><th>Name</th><th>Skill</th><th>City</th><th>Status</th></tr><tbody id="volTable"><tr><td><b>Harshitha Gowda</b><br><small>harshitha@gmail.com</small></td><td>Teaching</td><td>Bengaluru</td><td><span class="badge active">Active</span></td></tr><tr><td><b>Priya S</b><br><small>priya@gmail.com</small></td><td>Health Camp</td><td>Mysuru</td><td><span class="badge active">Active</span></td></tr><tr><td><b>Rahul M</b><br><small>rahul@gmail.com</small></td><td>Fundraising</td><td>Mandya</td><td><span class="badge pending">Pending</span></td></tr></tbody></table></div>
+      <div class="card"><h2>Upcoming Events</h2><div class="event"><div><b>🌱 Tree Plantation Drive</b><p>Sat, 5 Dec • Cubbon Park, Bengaluru • 50 Slots</p><div class="progress"><i style="width:65%"></i></div></div><button class="btn green">Join</button></div><div class="event"><div><b>📚 Free Tuition Camp</b><p>Sun, 6 Dec • Haradanahalli • 30 Slots</p><div class="progress"><i style="width:40%"></i></div></div><button class="btn orange">Join</button></div><div class="event"><div><b>🩺 Health Checkup Camp</b><p>12 Dec • Govt School, Mandya</p><div class="progress"><i style="width:85%"></i></div></div><button class="btn purple">Join</button></div></div>
+    </div>
+  </div>
+
+  <!-- VOLUNTEERS -->
+  <div id="volunteers" class="hidden"><div class="card"><h2>All Volunteers • Search & Filter</h2><div class="row"><input id="search" placeholder="🔍 Search by name / skill..." oninput="filterVol()"><select id="filterSkill" onchange="filterVol()"><option value="">All Skills</option><option>Teaching</option><option>Health Camp</option><option>Fundraising</option><option>Environment</option></select></div><br><table><tr><th>Name</th><th>Phone</th><th>Skill</th><th>Hours</th><th>Action</th></tr><tbody id="allVol"><tr><td><b>Harshitha Gowda</b></td><td>98765 43210</td><td>Teaching</td><td>120 hrs</td><td><button class="btn">Certificate</button></td></tr><tr><td><b>Priya S</b></td><td>98765 43211</td><td>Health Camp</td><td>85 hrs</td><td><button class="btn">Certificate</button></td></tr><tr><td><b>Ananya K</b></td><td>98765 43212</td><td>Environment</td><td>64 hrs</td><td><button class="btn">Certificate</button></td></tr></tbody></table></div></div>
+
+  <!-- EVENTS -->
+  <div id="events" class="hidden"><div class="card"><h2>Create New Event</h2><div class="row"><div><label>Event Name</label><input id="evName" placeholder="e.g. Blood Donation Camp"></div><div><label>Date</label><input type="date" id="evDate"></div></div><label>Location</label><input id="evLoc" placeholder="Location"><button class="btn green" style="margin-top:14px" onclick="addEvent()">Create Event</button><div id="eventList" style="margin-top:18px"></div></div></div>
+
+  <!-- REGISTER -->
+  <div id="register" class="hidden"><div class="card" style="max-width:650px;margin:auto"><h2>Volunteer Registration Form</h2><p style="color:#64748b;font-size:14px">Official NGO Volunteer Application • Free to join</p><div class="row"><div><label>Full Name *</label><input id="vName" placeholder="Enter full name"></div><div><label>Phone *</label><input id="vPhone" placeholder="98765 43210"></div></div><label>Email</label><input id="vEmail" placeholder="name@gmail.com"><div class="row"><div><label>City</label><input id="vCity" placeholder="Bengaluru"></div><div><label>Skill / Interest</label><select id="vSkill"><option>Teaching</option><option>Health Camp</option><option>Fundraising</option><option>Environment</option><option>Tech Support</option></select></div></div><label>Why do you want to volunteer?</label><textarea rows="3" placeholder="Write in 1-2 lines..."></textarea><button class="btn" style="width:100%;margin-top:16px;padding:14px" onclick="registerVol()">Submit Registration →</button><p id="msg" style="text-align:center;color:#16a34a;font-weight:700;margin-top:12px"></p></div></div>
+</div>
+<footer>© 2026 SevaSetu • Volunteer Management System for NGOs • Made for Social Good</footer>
+<script>
+function show(id,btn){['dashboard','volunteers','events','register'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');if(btn){document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}window.scrollTo({top:0,behavior:'smooth'})}
+let count=128;
+function registerVol(){let n=document.getElementById('vName').value.trim(),p=document.getElementById('vPhone').value.trim(),s=document.getElementById('vSkill').value,c=document.getElementById('vCity').value||'Bengaluru';if(!n||!p){alert('Please enter Name and Phone');return}count++;document.getElementById('totalV').innerText=count;let row=`<tr><td><b>${n}</b><br><small>${document.getElementById('vEmail').value||'No email'}</small></td><td>${s}</td><td>${c}</td><td><span class="badge pending">Pending</span></td></tr>`;document.getElementById('volTable').innerHTML+=row;document.getElementById('msg').innerText='✅ Thank you '+n+'! Your registration is received. Our team will contact you.';document.getElementById('vName').value='';document.getElementById('vPhone').value='';setTimeout(()=>show('dashboard',null),1200)}
+function filterVol(){let q=document.getElementById('search').value.toLowerCase(),sk=document.getElementById('filterSkill').value;document.querySelectorAll('#allVol tr').forEach(r=>{r.style.display=(r.innerText.toLowerCase().includes(q)&&( !sk||r.innerText.includes(sk)))?'':'none'})}
+function addEvent(){let n=document.getElementById('evName').value,d=document.getElementById('evDate').value,l=document.getElementById('evLoc').value;if(!n){alert('Enter event name');return}document.getElementById('eventList').innerHTML+=`<div class="event"><div><b>✨ ${n}</b><p>${d} • ${l}</p></div><button class="btn">Join</button></div>`;document.getElementById('evName').value='';alert('Event Created!') }
+</script>
+</body>
+</html>
