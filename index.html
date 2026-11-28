@@ -54,9 +54,9 @@ label { font-size:13px; font-weight:bold; margin-top:12px; display:block; }
 <label style="text-align:left">Password</label>
 <input id="uPass" type="password" value="admin123">
 <br><br>
-<button class="btn" style="width:100%;padding:13px" onclick="doLogin()">Login</button>
+<button class="btn" style="width:100%;padding:13px" onclick="document.getElementById('loginBox').style.display='none'">Login</button>
 <br><br>
-<button class="btn green" style="width:100%;padding:13px" onclick="doGuest()">Continue as Guest</button>
+<button class="btn green" style="width:100%;padding:13px" onclick="document.getElementById('loginBox').style.display='none'">Continue as Guest</button>
 <p style="margin-top:12px;font-size:13px;background:#fffbeb;padding:10px;border-radius:8px">Demo: <b>admin / admin123</b></p>
 <p id="loginErr" style="color:red;font-weight:bold"></p>
 </div>
